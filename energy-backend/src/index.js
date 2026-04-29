@@ -119,7 +119,8 @@ app.get('/energy-summary', authenticateToken, async (req, res) => {
        }));
        
        if (mlDevices.length > 0) {
-          const mlResponse = await axios.post('http://localhost:8001/predict-consumption', {
+          const mlUrl = process.env.ML_SERVICE_URL || 'http://localhost:8001';
+          const mlResponse = await axios.post(`${mlUrl}/predict-consumption`, {
              devices: mlDevices,
              temperature: 28.0,
              day_of_week: "weekday",
